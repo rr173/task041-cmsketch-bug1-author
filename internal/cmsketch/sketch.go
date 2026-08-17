@@ -151,7 +151,7 @@ func (s *Sketch) estimate(item string) uint64 {
 // heavyHitters returns candidate items whose estimate is at least threshold,
 // sorted by estimate descending and then by item ascending for stable ties.
 func (s *Sketch) heavyHitters(threshold uint64) []Hit {
-	var hits []Hit
+	hits := make([]Hit, 0, len(s.candidateOrder))
 	for _, item := range s.candidateOrder {
 		e := s.estimate(item)
 		if e >= threshold {
